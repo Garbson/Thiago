@@ -2,6 +2,7 @@ const express = require("express");
 const path = require("path");
 const { pool } = require("../db");
 const { authMiddleware } = require("./auth");
+const { propertyPath } = require("../../assets/slug.js");
 
 const router = express.Router();
 
@@ -181,7 +182,7 @@ function listingXml(prop, images, baseUrl) {
       <Title>${cdata(prop.title.trim())}</Title>
       <TransactionType>${isRent ? "For Rent" : "For Sale"}</TransactionType>
       <PublicationType>STANDARD</PublicationType>
-      <DetailViewUrl>${esc(`${baseUrl}/?imovel=${prop.id}`)}</DetailViewUrl>
+      <DetailViewUrl>${esc(`${baseUrl}${propertyPath(prop)}`)}</DetailViewUrl>
       <Media>
 ${media}
       </Media>

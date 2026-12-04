@@ -394,6 +394,14 @@
                       >
                         Editar
                       </button>
+                      <a
+                        v-if="prop.active"
+                        :href="publicUrl(prop)"
+                        target="_blank"
+                        rel="noopener"
+                        class="text-xs bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg transition"
+                        >Ver no site</a
+                      >
                       <button
                         @click="openPortals(prop)"
                         class="text-xs bg-navy/50 hover:bg-navy px-3 py-1.5 rounded-lg transition"
@@ -1605,6 +1613,7 @@
       </div>
     </div>
 
+    <script src="/assets/slug.js"></script>
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <script>
       const { createApp, ref, onMounted } = Vue;
@@ -2287,6 +2296,7 @@
             portalProperty,
             portalLoading,
             openPortals,
+            publicUrl: (prop) => (window.ccSlug ? ccSlug.propertyPath(prop) : "/imoveis/"),
             publishToPortal,
             unpublishFromPortal,
             publishAll,

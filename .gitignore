@@ -8,3 +8,4 @@ server/uploads/*
 # Cloudflare Pages
 cloudflare/public/
 cloudflare/.wrangler/
+cloudflare/.dev.vars

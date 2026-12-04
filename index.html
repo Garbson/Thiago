@@ -1216,10 +1216,12 @@
           </div>
 
           <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <button
+            <component
               v-for="(property, i) in filteredProperties"
               :key="property.id || i"
-              @click="openProperty(property)"
+              :is="property.url ? 'a' : 'button'"
+              :href="property.url || undefined"
+              @click="property.url || openProperty(property)"
               data-aos="fade-up"
               :data-aos-delay="i * 100"
               class="group text-left relative bg-white border border-gray-200 rounded-3xl overflow-hidden hover:border-primary/40 transition-all duration-500 card-glow flex flex-col shadow-sm"
@@ -1461,7 +1463,7 @@
                   {{ t('properties').details }}
                 </span>
               </div>
-            </button>
+            </component>
           </div>
           <div
             v-if="filteredProperties.length === 0"
@@ -2121,14 +2123,11 @@
                 {{ t('footer').links }}
               </h4>
               <div class="space-y-2">
-                <a
-                  v-for="item in navItems"
-                  :key="item.href"
-                  :href="item.href"
-                  class="block text-gray-500 hover:text-primary text-sm transition-colors"
-                >
-                  {{ item.label }}
-                </a>
+                <a href="/imoveis/" class="block text-gray-500 hover:text-primary text-sm transition-colors">{{ t('nav').imoveis }}</a>
+                <a href="/investimentos-imobiliarios/" class="block text-gray-500 hover:text-primary text-sm transition-colors">{{ t('services').items[0].title }}</a>
+                <a href="/sobre/" class="block text-gray-500 hover:text-primary text-sm transition-colors">{{ t('nav').sobre }}</a>
+                <a href="/contato/" class="block text-gray-500 hover:text-primary text-sm transition-colors">{{ t('footer').contact }}</a>
+                <a href="/#faq" class="block text-gray-500 hover:text-primary text-sm transition-colors">{{ t('nav').faq }}</a>
               </div>
             </div>
 
@@ -2248,6 +2247,7 @@
       </a>
     </div>
 
+    <script src="assets/slug.js"></script>
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script>
@@ -3365,7 +3365,7 @@
               { label: n.inicio, href: "#" },
               { label: n.sobre, href: "#sobre" },
               { label: n.servicos, href: "#servicos" },
-              { label: n.imoveis, href: "#imoveis" },
+              { label: n.imoveis, href: "/imoveis/" },
               { label: n.depoimentos, href: "#depoimentos" },
               { label: n.faq, href: "#faq" },
             ];
@@ -3881,6 +3881,7 @@
                     (p.images && p.images[0]) ||
                     "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop",
                   images: p.images || [],
+                  url: window.ccSlug ? ccSlug.propertyPath(p) : null,
                   fromApi: true,
                   details: p.description || "",
                   features: p.features || [],

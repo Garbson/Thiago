@@ -5,3 +5,5 @@ pages_build_output_dir = "public"
 [vars]
 # Origem HTTPS da API na VPS (ajustar quando o endereço estiver definido).
 ORIGIN = "https://187-77-241-135.sslip.io"
+# Endereço oficial do site (canonical, sitemap, redirecionamentos). Trocar aqui quando houver domínio próprio.
+SITE_URL = "https://carneiro-chiaradia.pages.dev"
